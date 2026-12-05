@@ -1,0 +1,230 @@
+@page {
+  size: A4;
+  margin: 22mm 20mm 22mm 20mm;
+  @bottom-center {
+    content: "— " counter(page) " —";
+    font-family: "SimSun", "Songti SC", serif;
+    font-size: 9pt;
+    color: #555;
+  }
+}
+
+@page :first {
+  @bottom-center { content: none; }
+}
+
+body {
+  font-family: "SimSun", "NSimSun", "Songti SC", "Noto Serif CJK SC", serif;
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: #1a1a1a;
+  margin: 0;
+  padding: 0;
+}
+
+.cover {
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 230mm;
+  text-align: center;
+  border: 1px solid #d0d0d0;
+  padding: 18mm;
+  box-sizing: border-box;
+}
+
+.cover h1 {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 20pt;
+  font-weight: bold;
+  margin-bottom: 10pt;
+  letter-spacing: 2pt;
+  border: none;
+}
+
+.cover .subtitle {
+  font-size: 11.5pt;
+  color: #444;
+  margin-bottom: 24pt;
+}
+
+.cover .toc-box {
+  text-align: left;
+  width: 88%;
+  border-top: 1px solid #999;
+  border-bottom: 1px solid #999;
+  padding: 12pt 0;
+  font-size: 9.8pt;
+  line-height: 1.75;
+}
+
+.cover .toc-box h2 {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 12pt;
+  text-align: center;
+  margin: 0 0 8pt 0;
+  border: none;
+  padding: 0;
+}
+
+.cover .meta {
+  margin-top: 22pt;
+  font-size: 9.5pt;
+  color: #666;
+}
+
+section.chapter {
+  page-break-before: always;
+}
+
+h1 {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 16pt;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 18pt 0;
+  padding-bottom: 8pt;
+  border-bottom: 2px solid #222;
+}
+
+h2 {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 13pt;
+  font-weight: bold;
+  margin: 18pt 0 10pt 0;
+  color: #111;
+  border-left: 4px solid #333;
+  padding-left: 8pt;
+}
+
+h3 {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 11.5pt;
+  font-weight: bold;
+  margin: 14pt 0 8pt 0;
+}
+
+p {
+  text-indent: 2em;
+  margin: 0 0 8pt 0;
+  text-align: justify;
+}
+
+p.small {
+  font-size: 9pt;
+  line-height: 1.55;
+  text-indent: 0;
+  margin: 4pt 0 8pt 2em;
+  color: #333;
+}
+
+blockquote {
+  margin: 10pt 2em;
+  padding: 8pt 12pt;
+  background: #f7f7f7;
+  border-left: 3px solid #888;
+  font-family: "KaiTi", "FangSong", "SimSun", serif;
+  font-size: 10pt;
+  line-height: 1.65;
+}
+
+blockquote p {
+  text-indent: 0;
+  margin: 0;
+}
+
+ul, ol {
+  margin: 6pt 0 10pt 1.5em;
+  padding-left: 1.2em;
+}
+
+li {
+  margin-bottom: 4pt;
+  text-align: justify;
+}
+
+sup {
+  font-size: 7.5pt;
+  line-height: 0;
+  color: #444;
+}
+
+.lineage-box {
+  margin: 12pt 0;
+  padding: 10pt 14pt;
+  border: 1px solid #bbb;
+  background: #fafafa;
+  page-break-inside: avoid;
+}
+
+.lineage-title {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-weight: bold;
+  font-size: 11pt;
+  text-align: center;
+  margin-bottom: 8pt;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 4pt;
+}
+
+.table-wrapper {
+  margin: 14pt 0;
+  page-break-inside: avoid;
+}
+
+table.stat-table, table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  line-height: 1.4;
+  margin: 10pt 0;
+}
+
+table.stat-table th, table.stat-table td,
+table.data-table th, table.data-table td {
+  border: 1px solid #666;
+  padding: 3.5pt 5pt;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.lineage-box table.data-table td {
+  text-align: left;
+  vertical-align: top;
+  font-size: 9pt;
+  padding: 6pt 10pt;
+}
+
+table.stat-table th, table.data-table th {
+  background: #efefef;
+  font-weight: bold;
+}
+
+section.notes, .notes {
+  margin-top: 18pt;
+  padding-top: 10pt;
+  border-top: 1.5px solid #444;
+}
+
+ol.endnotes, .endnotes-list, ol.notes-list {
+  font-size: 9pt;
+  line-height: 1.55;
+  margin: 6pt 0;
+}
+
+ol.endnotes, ol.notes-list {
+  padding-left: 2.8em;
+}
+
+ol.endnotes li, ol.notes-list li {
+  margin-bottom: 3.5pt;
+}
+
+.continued-note {
+  text-indent: 0;
+  color: #666;
+  font-size: 9.5pt;
+  margin-top: 12pt;
+}
