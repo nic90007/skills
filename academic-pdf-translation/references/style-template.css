@@ -3,7 +3,7 @@
   margin: 22mm 20mm 22mm 20mm;
   @bottom-center {
     content: "— " counter(page) " —";
-    font-family: "SimSun", "Songti SC", serif;
+    font-family: "SimSun", "Georgia", serif;
     font-size: 9pt;
     color: #555;
   }
@@ -14,12 +14,31 @@
 }
 
 body {
-  font-family: "SimSun", "NSimSun", "Songti SC", "Noto Serif CJK SC", serif;
+  font-family: "SimSun", "NSimSun", "Songti SC", "Noto Serif CJK SC", "Georgia", serif;
   font-size: 10.5pt;
   line-height: 1.75;
   color: #1a1a1a;
   margin: 0;
   padding: 0;
+}
+
+/* Language-specific typography presets */
+body.lang-zh {
+  font-family: "SimSun", "NSimSun", "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+body.lang-ja {
+  font-family: "Yu Mincho", "MS Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+}
+
+body.lang-ko {
+  font-family: "Batang", "Malgun Gothic", "Noto Serif CJK KR", serif;
+}
+
+body.lang-latin {
+  font-family: "Georgia", "Times New Roman", "Noto Serif", serif;
+  line-height: 1.6;
+  hyphens: auto;
 }
 
 .cover {
@@ -36,12 +55,16 @@ body {
 }
 
 .cover h1 {
-  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-family: "Microsoft YaHei", "SimHei", "Segoe UI", sans-serif;
   font-size: 20pt;
   font-weight: bold;
   margin-bottom: 10pt;
-  letter-spacing: 2pt;
+  letter-spacing: 1.5pt;
   border: none;
+}
+
+body.lang-latin .cover h1 {
+  letter-spacing: 0.5pt;
 }
 
 .cover .subtitle {
@@ -61,7 +84,7 @@ body {
 }
 
 .cover .toc-box h2 {
-  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-family: "Microsoft YaHei", "SimHei", "Segoe UI", sans-serif;
   font-size: 12pt;
   text-align: center;
   margin: 0 0 8pt 0;
@@ -80,7 +103,7 @@ section.chapter {
 }
 
 h1 {
-  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-family: "Microsoft YaHei", "SimHei", "Segoe UI", sans-serif;
   font-size: 16pt;
   font-weight: bold;
   text-align: center;
@@ -90,7 +113,7 @@ h1 {
 }
 
 h2 {
-  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-family: "Microsoft YaHei", "SimHei", "Segoe UI", sans-serif;
   font-size: 13pt;
   font-weight: bold;
   margin: 18pt 0 10pt 0;
@@ -100,7 +123,7 @@ h2 {
 }
 
 h3 {
-  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-family: "Microsoft YaHei", "SimHei", "Segoe UI", sans-serif;
   font-size: 11.5pt;
   font-weight: bold;
   margin: 14pt 0 8pt 0;
@@ -112,6 +135,16 @@ p {
   text-align: justify;
 }
 
+body.lang-ja p,
+body.lang-ko p {
+  text-indent: 1em;
+}
+
+body.lang-latin p {
+  text-indent: 0;
+  margin: 0 0 9pt 0;
+}
+
 p.small {
   font-size: 9pt;
   line-height: 1.55;
@@ -120,14 +153,22 @@ p.small {
   color: #333;
 }
 
+body.lang-latin p.small {
+  margin: 4pt 0 8pt 1.2em;
+}
+
 blockquote {
   margin: 10pt 2em;
   padding: 8pt 12pt;
   background: #f7f7f7;
   border-left: 3px solid #888;
-  font-family: "KaiTi", "FangSong", "SimSun", serif;
+  font-family: "KaiTi", "FangSong", "SimSun", "Georgia", serif;
   font-size: 10pt;
   line-height: 1.65;
+}
+
+body.lang-latin blockquote {
+  font-style: italic;
 }
 
 blockquote p {
@@ -160,7 +201,7 @@ sup {
 }
 
 .lineage-title {
-  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-family: "Microsoft YaHei", "SimHei", "Segoe UI", sans-serif;
   font-weight: bold;
   font-size: 11pt;
   text-align: center;

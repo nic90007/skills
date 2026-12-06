@@ -5,7 +5,7 @@ Personal collection of reusable Antigravity skills.
 ## Included Skills
 
 ### `academic-pdf-translation`
-Faithfully translates foreign-language (e.g., Japanese or English) academic book PDFs—including scanned pages, dense tables, lineage diagrams, blockquotes, and multi-hundred endnotes—into Simplified Chinese and renders publication-grade A4 PDFs via HTML/CSS and headless Microsoft Edge. Supports multi-part incremental uploads merged into a seamless full edition.
+Faithfully translates academic book PDFs and scholarly monographs between **any source and target languages** (e.g., Japanese, English, German, French, Korean, Classical/Traditional Chinese ↔ Simplified Chinese, English, Japanese, etc.)—including scanned pages, dense tables, lineage diagrams, blockquotes, and multi-hundred endnotes—and renders publication-grade A4 PDFs via HTML/CSS and headless Microsoft Edge. Supports multi-part incremental uploads merged into a seamless full edition.
 
 #### Structure
 ```text
