@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>9:16 Vertical Render Template Skeleton (540x960 @2x -> 1080x1920)</title>
+<style>
+  :root {
+    --bg: #060a0c;
+    --ink: #edf2ef;
+    --muted: #7f9396;
+    --line: rgba(127, 147, 150, 0.24);
+    --sub-bg: rgba(11, 18, 22, 0.88);
+    --accent: #4ee0c5;
+    --accent2: #f2a65a;
+    --serif: 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+    --sans: 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', sans-serif;
+    --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+  }
+  body.light {
+    --bg: #f4f1ea;
+    --ink: #11191c;
+    --muted: #536569;
+    --line: rgba(17, 25, 28, 0.16);
+    --sub-bg: rgba(255, 255, 255, 0.72);
+    --accent: #0e7a6d;
+    --accent2: #b85d19;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 540px; height: 960px; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  .frame {
+    position: relative; width: 540px; height: 960px;
+    display: flex; flex-direction: column; padding: 0 32px 24px 32px;
+  }
+  .seg-bar {
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 0 2px;
+  }
+  .seg { background: var(--line); height: 100%; overflow: hidden; }
+  .seg-fill { height: 100%; width: 0%; background: var(--accent2); }
+  .top-hud {
+    padding-top: 22px; padding-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; color: var(--muted);
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; }
+  .mark { width: 9px; height: 9px; border: 1.5px solid var(--accent); position: relative; }
+  .mark::after { content: ""; position: absolute; inset: 1.8px; background: var(--accent2); }
+  .top-right { color: var(--accent2); font-weight: 600; }
+  .stage-wrap {
+    width: 476px; height: 404px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #viz { width: 476px; height: 404px; display: block; }
+  .editorial { margin-top: 12px; display: flex; flex-direction: column; }
+  .kicker {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.15em;
+    color: var(--accent2); text-transform: uppercase; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .kicker::before { content: ""; width: 18px; height: 1.5px; background: var(--accent2); }
+  .headline {
+    font-family: var(--serif); font-weight: 900; font-size: 30px; line-height: 1.24;
+    color: var(--ink); letter-spacing: -0.01em; margin-bottom: 8px;
+  }
+  .sub-en {
+    font-family: var(--mono); font-size: 9.6px; letter-spacing: 0.13em;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 18px;
+  }
+  .metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    padding: 14px 0 18px 0; border-top: 1px solid var(--line);
+  }
+  .m-val {
+    font-family: var(--mono); font-size: 20px; font-weight: 600;
+    color: var(--accent); line-height: 1.2; margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .m-val.hot { color: var(--accent2); }
+  .m-lbl { font-size: 11px; color: var(--muted); }
+  .sub-box {
+    margin-top: 6px; min-height: 92px; border: 1px solid var(--line); background: var(--sub-bg);
+    padding: 14px 18px; display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .sub-text { font-size: 16.5px; line-height: 1.55; font-weight: 500; color: var(--ink); text-wrap: balance; }
+  .footer {
+    margin-top: auto; padding-top: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="seg-bar" id="segBar"></div>
+  <div class="top-hud">
+    <div class="top-left"><span class="mark"></span><span id="hudBrand">SERIES // SIG</span></div>
+    <div class="top-right" id="hudAct">ACT 01 / 10</div>
+  </div>
+  <div class="stage-wrap"><canvas id="viz" width="952" height="808"></canvas></div>
+  <div class="editorial">
+    <div class="kicker" id="kicker"></div>
+    <h1 class="headline" id="headline"></h1>
+    <div class="sub-en" id="subEn"></div>
+    <div class="metrics">
+      <div><div class="m-val" id="m1Val"></div><div class="m-lbl" id="m1Lbl"></div></div>
+      <div><div class="m-val hot" id="m2Val"></div><div class="m-lbl" id="m2Lbl"></div></div>
+    </div>
+    <div class="sub-box"><div class="sub-text" id="subText"></div></div>
+  </div>
+  <div class="footer">
+    <span id="footerBrand">SERIES · SUBTITLE</span>
+    <span id="timecode">00:00.0 / 02:30.0</span>
+  </div>
+</div>
+<script>
+(() => {
+  // Replace META with 10 topic acts (each headline line <= 11-12 CJK chars).
+  const META = [];
+  // Replace DRAWERS with 10 Canvas2D functions drawAct0(sec)..drawAct9(sec) centered at (CX=238, CY=196, R=148).
+  const DRAWERS = [];
+
+  const segBar = document.getElementById('segBar');
+  const segFills = [];
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement('div'); s.className = 'seg';
+    const f = document.createElement('div'); f.className = 'seg-fill';
+    s.appendChild(f); segBar.appendChild(s); segFills.push(f);
+  }
+  const canvas = document.getElementById('viz');
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
+
+  let TL = null, lastAct = -1;
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = (sec % 60).toFixed(1).padStart(4, '0');
+    return `${String(m).padStart(2, '0')}:${s}`;
+  }
+  window.setTimeline = function(tl) { TL = tl; };
+  window.renderAt = function(sec) {
+    if (!TL || !META.length) return;
+    let ai = 0;
+    for (let i = 0; i < TL.acts.length; i++) if (sec >= TL.acts[i].start) ai = i;
+    const m = META[ai];
+    if (ai !== lastAct) {
+      lastAct = ai;
+      document.body.classList.toggle('light', m.theme === 'light');
+      document.getElementById('hudBrand').textContent = `${m.brand || 'SERIES'} // ${m.sig}`;
+      document.getElementById('hudAct').textContent = `ACT ${m.code} / 10`;
+      document.getElementById('kicker').textContent = m.kicker;
+      document.getElementById('headline').innerHTML = m.title;
+      document.getElementById('subEn').textContent = m.en;
+      document.getElementById('m1Val').textContent = m.m1v;
+      document.getElementById('m1Lbl').textContent = m.m1l;
+      document.getElementById('m2Val').textContent = m.m2v;
+      document.getElementById('m2Lbl').textContent = m.m2l;
+    }
+    for (let i = 0; i < 10; i++) {
+      const a = TL.acts[i];
+      let pct = sec >= a.end ? 100 : (sec > a.start ? ((sec - a.start) / Math.max(0.01, a.end - a.start)) * 100 : 0);
+      segFills[i].style.width = `${pct.toFixed(1)}%`;
+    }
+    let sub = '';
+    for (let i = 0; i < TL.subtitles.length; i++) {
+      const s = TL.subtitles[i];
+      if (sec >= s.start - 0.05 && sec <= s.end + 0.12) { sub = s.text; break; }
+    }
+    document.getElementById('subText').textContent = sub;
+    document.getElementById('timecode').textContent = `${fmtTime(sec)} / ${fmtTime(TL.duration)}`;
+    ctx.save();
+    ctx.fillStyle = m.theme === 'light' ? '#f4f1ea' : '#060a0c';
+    ctx.fillRect(0, 0, 476, 404);
+    if (DRAWERS[ai]) DRAWERS[ai](sec);
+    ctx.restore();
+  };
+})();
+</script>
+</body>
+</html>
