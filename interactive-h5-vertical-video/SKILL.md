@@ -44,6 +44,12 @@ Each act requires:
 - `lead` (2-sentence Chinese editorial thesis, left-bordered), `m1v`/`m1l` & `m2v`/`m2l` (two contrasting quantitative/conceptual metrics), `note` (concise scientific footnote), `fig` (figure caption), `short` (2–5 char nav label)
 - **A unique Canvas2D visualization engine** (`drawAct0(t, f)` through `drawAct9(t, f)`) tailored specifically to that act's mechanism—pure Canvas2D only (never WebGL/SwiftShader, never SVG `feTurbulence` grain).
 
+### Epistemic Discipline, Counter-Perspectives & Humanistic Grounding (MANDATORY)
+Never write deterministic tech-utopian narration that reduces human beings to machines, software, or replaceable hardware. Every 10-act script MUST follow three editorial rules:
+1. **Explicit Fact vs. Speculation Boundary**: Clearly distinguish peer-reviewed scientific/historical findings (citing real researchers, papers, or experiments in the `note` footnote) from speculative hypotheses, engineering metaphors, or philosophical thought experiments (use conditional framing such as “假说认为 / 如果推向极致 / 思想实验追问”, never “必然发生”).
+2. **Dedicated Counter-Perspective & Anti-Reductionism Acts (Acts 06–09)**: At least 2–3 acts must directly challenge the core technological premise—questioning mechanistic reductionism (“人不是机器”), highlighting biological/social complexity (embodiment, irreducibility, systemic side effects, inequality, loss of agency), and surfacing the strongest scientific or ethical objections.
+3. **Humanistic Grounding (Act 10 & Throughout)**: Anchor the finale in what cannot be digitized, patched, or automated—lived experience, vulnerability, finite presence, dignity, empathy, and the human capacity to question rather than merely optimize.
+
 ---
 
 ## Phase 2: Build the Standalone 10-Act Interactive H5
